@@ -143,3 +143,6 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.0
 /* Support / FAQ */
 .faq h3 { font-size: 1.05rem; margin: 28px 0 6px; }
 .faq p { margin: 0; color: var(--muted); }
+.feature ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+.feature li { margin-bottom: 4px; }
+.product-hero > p:not(.lede):not(.fine-print) { max-width: 620px; margin: 0 0 28px; }
