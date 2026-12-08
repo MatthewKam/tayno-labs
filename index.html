@@ -25,10 +25,27 @@
 
   <main>
     <section class="hero wrap">
-      <h1>Small apps and games,<br />made with care.</h1>
-      <p class="lede">Tayno Labs is an independent studio building friendly tools and playful games for families and everyday life.</p>
-      <a class="button" href="#apps">See what we're making</a>
+      <div class="stickers" aria-hidden="true">
+        <span class="sticker">🌱</span>
+        <span class="sticker">🐾</span>
+        <span class="sticker">✨</span>
+        <span class="sticker">🧩</span>
+      </div>
+      <span class="status" style="--accent: var(--mint);">Independent studio</span>
+      <h1>Small <span class="hl">apps</span> &amp; <span class="hl hl-pink">games</span>,<br />made with care.</h1>
+      <p class="lede">Tayno Labs builds friendly tools and playful games for families and everyday life. Simple to pick up, kind to your time.</p>
+      <div class="hero-actions">
+        <a class="button" href="#apps">See what we're making</a>
+        <a class="button button-outline" href="#contact">Say hi 👋</a>
+      </div>
     </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>🌱 Sprig Family Calendar ✦ 🐾 Paws &amp; Paths ✦ Made for families ✦ Team Cat or Team Dog? ✦ Puzzles every day ✦ Built with care ✦&nbsp;</span>
+        <span>🌱 Sprig Family Calendar ✦ 🐾 Paws &amp; Paths ✦ Made for families ✦ Team Cat or Team Dog? ✦ Puzzles every day ✦ Built with care ✦&nbsp;</span>
+      </div>
+    </div>
 
     <section id="apps" class="wrap">
       <h2>Apps &amp; Games</h2>
@@ -38,26 +55,27 @@
           To add a new app or game: copy one <a class="card"> block below, paste it
           at the end of this grid, and change the link, text, colour and status.
           Then copy the sprig/ folder to a new folder (e.g. my-game/) for the app's own page.
-          Status options: "Coming soon", "In beta", "Available now".
+          Status options: "Coming soon", "In App Store review", "In beta", "Available now".
+          Add class="status status-pulse" for a blinking dot (good for "In review").
         -->
 
         <a class="card" href="sprig/" style="--accent: #3f9b5c;">
-          <div class="card-icon" aria-hidden="true">🌱</div>
+          <div class="card-icon card-icon-img"><img src="images/sprig-icon.svg" alt="" /></div>
           <div class="card-body">
             <span class="status">Available now</span>
             <h3>Sprig Family Calendar</h3>
             <p>A simple shared calendar that keeps the whole family's plans, activities and routines in one place.</p>
-            <span class="more">Learn more →</span>
+            <span class="more">Learn more</span>
           </div>
         </a>
 
         <a class="card" href="paws-and-paths/" style="--accent: #d9822b;">
-          <div class="card-icon" aria-hidden="true">🐾</div>
+          <div class="card-icon card-icon-img"><img src="images/paws-and-paths-icon.png" alt="" /></div>
           <div class="card-body">
-            <span class="status">Coming soon</span>
+            <span class="status status-pulse">In App Store review</span>
             <h3>Paws &amp; Paths</h3>
             <p>A cozy trail puzzle for cat people and dog people. Draw one trail through every tile, passing the numbered stops in order.</p>
-            <span class="more">Learn more →</span>
+            <span class="more">Learn more</span>
           </div>
         </a>
 
