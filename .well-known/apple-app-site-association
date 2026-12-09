@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9B83U78PDK.com.tayno.pawsandpaths"],
+        "components": [{ "/": "/paws-and-paths/invite/*", "comment": "Invite links open the app" }]
+      }
+    ]
+  }
+}

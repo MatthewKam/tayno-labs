@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Join Team Cat in Paws &amp; Paths</title>
+  <meta name="description" content="You're invited to Team Cat! Draw one trail through every tile, passing the numbered stops in order." />
+  <link rel="canonical" href="https://tayno-labs.com/paws-and-paths/invite/cat/" />
+  <meta name="theme-color" content="#d9822b" />
+  <!-- Link previews (iMessage, WhatsApp…) show this team. -->
+  <meta property="og:site_name" content="Tayno Labs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tayno-labs.com/paws-and-paths/invite/cat/" />
+  <meta property="og:title" content="Join Team Cat in Paws &amp; Paths" />
+  <meta property="og:description" content="A cozy trail puzzle with cats and dogs." />
+  <meta property="og:image" content="https://tayno-labs.com/images/team-cat.png" />
+  <meta property="og:image:alt" content="Team Cat" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Join Team Cat in Paws &amp; Paths" />
+  <meta name="twitter:image" content="https://tayno-labs.com/images/team-cat.png" />
+  <link rel="icon" href="../../../images/paws-and-paths-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="../../../apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../../styles.css" />
+</head>
+<body class="product" style="--accent: #d9822b;">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../../">
+        <img class="brand-icon" src="../../../images/tayno-labs-icon.png" alt="" width="36" height="36" />
+        <span>Tayno Labs</span>
+      </a>
+      <nav>
+        <a href="../../">Paws &amp; Paths</a>
+        <a href="../../support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-hero wrap narrow">
+      <div class="product-icon product-icon-img"><img src="../../../images/team-cat.png" alt="Team Cat" /></div>
+      <span class="status"><a href="../../">Paws &amp; Paths</a></span>
+      <h1 id="title">You're invited to Team Cat!</h1>
+      <p class="lede">Paws &amp; Paths is a cozy trail puzzle. Draw one trail through every tile, passing the numbered stops in order. Three fish a level, new puzzles every day.</p>
+      <div class="store-links">
+        <a id="open" class="button" href="pawsandpaths://invite?team=cat">Open in Paws &amp; Paths</a>
+        <a id="appstore" class="button button-outline" href="https://apps.apple.com/app/id6842297645">Get it on the App Store</a>
+        <a id="play" class="button button-outline" href="https://play.google.com/store/apps/details?id=com.tayno.pawsandpaths">Get it on Google Play</a>
+      </div>
+      <p class="fine-print">New to Paws &amp; Paths? On Android, your invite comes along with the install. On iPhone, the App Store button copies your invite: after installing, tap Paste on the welcome screen to join Team Cat.</p>
+      <p class="fine-print"><a href="../dog/">Rather be on Team Dog?</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand footer-logo" href="../../../"><img class="brand-icon" src="../../../images/tayno-labs-icon.png" alt="" width="36" height="36" loading="lazy" /><span>Tayno Labs</span></a>
+      <p>&copy; <span id="year">2026</span> Tayno Labs. All rights reserved. · <a href="../../../">Home</a> · <a href="../../">Paws &amp; Paths</a> · <a href="../../privacy/">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const team = 'cat';
+    // "Snug Tail 23 invited you to Team Cat!" when the link names the sender (a league name).
+    const raw = (new URLSearchParams(location.search).get('from') || '').trim();
+    const from = /^[A-Za-z0-9 ]{3,20}$/.test(raw) ? raw : '';
+    if (from) {
+      document.getElementById('title').textContent = from + ' invited you to Team Cat!';
+      document.getElementById('open').href += '&from=' + encodeURIComponent(from);
+    }
+    // Google Play hands this to the app on its first launch (the install referrer).
+    const referrer = 'team=' + team + (from ? '&from=' + from : '');
+    document.getElementById('play').href += '&referrer=' + encodeURIComponent(referrer);
+    // The App Store can't carry it: copy the invite link for the app's Paste button.
+    const appStore = document.getElementById('appstore');
+    appStore.addEventListener('click', (e) => {
+      e.preventDefault();
+      const go = () => (location.href = appStore.href);
+      const link = location.origin + location.pathname + (from ? '?from=' + encodeURIComponent(from) : '');
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(go, go);
+      else go();
+    });
+  </script>
+</body>
+</html>
