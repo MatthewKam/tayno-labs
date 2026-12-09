@@ -66,8 +66,8 @@ a { color: var(--brand); text-underline-offset: 3px; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; white-space: nowrap; }
-.brand img { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
-.brand:hover img { transform: rotate(-12deg) scale(1.1); }
+.brand-icon { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.brand:hover .brand-icon { transform: rotate(-12deg) scale(1.1); }
 nav { display: flex; gap: 6px; }
 nav a {
   color: var(--text); text-decoration: none; font-weight: 600;
@@ -334,3 +334,35 @@ main > section.wrap:not(.hero):not(.product-hero):not(.legal) { padding-top: 40p
 .shots img:nth-child(even) { transform: rotate(1.5deg) translateY(10px); }
 .shots img:hover { transform: rotate(0) scale(1.04); position: relative; z-index: 1; }
 @media (max-width: 560px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+
+/* Real app icons as hero stickers */
+.sticker-img { overflow: hidden; padding: 0; background: none; width: 96px; height: 96px; }
+.sticker-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Never let decorations (tilted marquee, blobs) widen the page on phones.
+   `hidden` is the fallback; `clip` doesn't create a scroll container. */
+html, body, main { overflow-x: hidden; overflow-x: clip; }
+img { max-width: 100%; }
+
+/* Small phones */
+@media (max-width: 400px) {
+  .wrap { padding-left: 18px; padding-right: 18px; }
+  nav a { padding: 6px 8px; font-size: .9rem; }
+  .hero h1 { font-size: 2.4rem; }
+  .button { padding: 12px 20px; }
+}
+@media (max-width: 360px) {
+  .brand span { display: none; }   /* logo only, so the menu fits */
+}
+.nowrap { white-space: nowrap; }
+
+/* Brand: sticker icon + name in the site's display font */
+.brand { gap: 10px; }
+.brand-icon { width: 36px; height: 36px; display: block; }
+
+/* Footer: always dark so the full logo (white text) reads */
+.site-footer { background: #1d1a2b; color: #c9c2d8; border-top-color: #1d1a2b; }
+.site-footer a { color: #ffd23f; }
+.site-footer p { margin: 14px 0 0; }
+.site-footer .footer-logo { display: inline-flex; color: #fff; }
+.status a { color: inherit; }

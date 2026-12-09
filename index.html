@@ -1,57 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tayno Labs</title>
-  <meta name="description" content="Tayno Labs makes small, thoughtful apps and games for families and everyday life." />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./">
-        <img src="favicon.svg" alt="" width="28" height="28" />
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Tayno Labs</title>
+		<meta
+			name="description"
+			content="Tayno Labs makes small, thoughtful apps and games for families and everyday life."
+		/>
+		<link rel="icon" href="favicon.ico" sizes="32x32" />
+		<link rel="icon" href="images/tayno-labs-icon.png" type="image/png" />
+		<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="wrap header-inner">
+				<a class="brand" href="./">
+        <img class="brand-icon" src="images/tayno-labs-icon.png" alt="" width="36" height="36" />
         <span>Tayno Labs</span>
-      </a>
-      <nav>
-        <a href="#apps">Apps</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+				</a>
+				<nav>
+					<a href="#apps">Apps</a>
+					<a href="#about">About</a>
+					<a href="#contact">Contact</a>
+				</nav>
+			</div>
+		</header>
 
-  <main>
-    <section class="hero wrap">
-      <div class="stickers" aria-hidden="true">
-        <span class="sticker">🌱</span>
-        <span class="sticker">🐾</span>
-        <span class="sticker">✨</span>
-        <span class="sticker">🧩</span>
-      </div>
-      <span class="status" style="--accent: var(--mint);">Independent studio</span>
-      <h1>Small <span class="hl">apps</span> &amp; <span class="hl hl-pink">games</span>,<br />made with care.</h1>
-      <p class="lede">Tayno Labs builds friendly tools and playful games for families and everyday life. Simple to pick up, kind to your time.</p>
-      <div class="hero-actions">
-        <a class="button" href="#apps">See what we're making</a>
-        <a class="button button-outline" href="#contact">Say hi 👋</a>
-      </div>
-    </section>
+		<main>
+			<section class="hero wrap">
+				<div class="stickers" aria-hidden="true">
+					<span class="sticker sticker-img"
+						><img src="images/sprig-icon.svg" alt=""
+					/></span>
+					<span class="sticker sticker-img"
+						><img src="images/paws-and-paths-icon.png" alt=""
+					/></span>
+					<span class="sticker">✨</span>
+					<span class="sticker">🧩</span>
+				</div>
+				<span class="status" style="--accent: var(--mint)"
+					>Independent studio</span
+				>
+				<h1>
+					<span class="hl">Apps</span> &amp;
+					<span class="nowrap"><span class="hl hl-pink">games</span>,</span
+					><br />made with care.
+				</h1>
+				<p class="lede">
+					Tayno Labs builds friendly tools and playful games for families and
+					everyday life. Simple to pick up, kind to your time.
+				</p>
+				<div class="hero-actions">
+					<a class="button" href="#apps">See what we're making</a>
+					<a class="button button-outline" href="#contact">Say hi 👋</a>
+				</div>
+			</section>
 
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>🌱 Sprig Family Calendar ✦ 🐾 Paws &amp; Paths ✦ Made for families ✦ Team Cat or Team Dog? ✦ Puzzles every day ✦ Built with care ✦&nbsp;</span>
-        <span>🌱 Sprig Family Calendar ✦ 🐾 Paws &amp; Paths ✦ Made for families ✦ Team Cat or Team Dog? ✦ Puzzles every day ✦ Built with care ✦&nbsp;</span>
-      </div>
-    </div>
+			<div class="marquee" aria-hidden="true">
+				<div class="marquee-track">
+					<span
+						>🌱 Sprig Family Calendar ✦ 🐾 Paws &amp; Paths ✦ Made for families
+						✦ Team Cat or Team Dog? ✦ Puzzles every day ✦ Built with care
+						✦&nbsp;</span
+					>
+					<span
+						>🌱 Sprig Family Calendar ✦ 🐾 Paws &amp; Paths ✦ Made for families
+						✦ Team Cat or Team Dog? ✦ Puzzles every day ✦ Built with care
+						✦&nbsp;</span
+					>
+				</div>
+			</div>
 
-    <section id="apps" class="wrap">
-      <h2>Apps &amp; Games</h2>
+			<section id="apps" class="wrap">
+				<h2>Apps &amp; Games</h2>
 
-      <div class="grid">
-        <!--
+				<div class="grid">
+					<!--
           To add a new app or game: copy one <a class="card"> block below, paste it
           at the end of this grid, and change the link, text, colour and status.
           Then copy the sprig/ folder to a new folder (e.g. my-game/) for the app's own page.
@@ -59,55 +85,76 @@
           Add class="status status-pulse" for a blinking dot (good for "In review").
         -->
 
-        <a class="card" href="sprig/" style="--accent: #3f9b5c;">
-          <div class="card-icon card-icon-img"><img src="images/sprig-icon.svg" alt="" /></div>
-          <div class="card-body">
-            <span class="status">Available now</span>
-            <h3>Sprig Family Calendar</h3>
-            <p>A simple shared calendar that keeps the whole family's plans, activities and routines in one place.</p>
-            <span class="more">Learn more</span>
-          </div>
-        </a>
+					<a class="card" href="sprig/" style="--accent: #3f9b5c">
+						<div class="card-icon card-icon-img">
+							<img src="images/sprig-icon.svg" alt="" />
+						</div>
+						<div class="card-body">
+							<span class="status">Available now</span>
+							<h3>Sprig Family Calendar</h3>
+							<p>
+								A simple shared calendar that keeps the whole family's plans,
+								activities and routines in one place.
+							</p>
+							<span class="more">Learn more</span>
+						</div>
+					</a>
 
-        <a class="card" href="paws-and-paths/" style="--accent: #d9822b;">
-          <div class="card-icon card-icon-img"><img src="images/paws-and-paths-icon.png" alt="" /></div>
-          <div class="card-body">
-            <span class="status status-pulse">In App Store review</span>
-            <h3>Paws &amp; Paths</h3>
-            <p>A cozy trail puzzle for cat people and dog people. Draw one trail through every tile, passing the numbered stops in order.</p>
-            <span class="more">Learn more</span>
-          </div>
-        </a>
+					<a class="card" href="paws-and-paths/" style="--accent: #d9822b">
+						<div class="card-icon card-icon-img">
+							<img src="images/paws-and-paths-icon.png" alt="" />
+						</div>
+						<div class="card-body">
+							<span class="status status-pulse">In App Store review</span>
+							<h3>Paws &amp; Paths</h3>
+							<p>
+								A cozy trail puzzle for cat people and dog people. Draw one
+								trail through every tile, passing the numbered stops in order.
+							</p>
+							<span class="more">Learn more</span>
+						</div>
+					</a>
 
-        <article class="card card-placeholder">
-          <div class="card-icon" aria-hidden="true">✨</div>
-          <div class="card-body">
-            <span class="status">In the lab</span>
-            <h3>More on the way</h3>
-            <p>New ideas are always brewing. Check back soon.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+					<article class="card card-placeholder">
+						<div class="card-icon" aria-hidden="true">✨</div>
+						<div class="card-body">
+							<span class="status">In the lab</span>
+							<h3>More on the way</h3>
+							<p>New ideas are always brewing. Check back soon.</p>
+						</div>
+					</article>
+				</div>
+			</section>
 
-    <section id="about" class="wrap narrow">
-      <h2>About</h2>
-      <p>Tayno Labs builds software that's simple to use, respectful of your time and privacy, and fun to come back to. We start small, listen to the people who use what we make, and keep improving.</p>
-    </section>
+			<section id="about" class="wrap narrow">
+				<h2>About</h2>
+				<p>
+					Tayno Labs builds software that's simple to use, respectful of your
+					time and privacy, and fun to come back to. We start small, listen to
+					the people who use what we make, and keep improving.
+				</p>
+			</section>
 
-    <section id="contact" class="wrap narrow">
-      <h2>Contact</h2>
-      <p>Questions, feedback or support? We'd love to hear from you.</p>
-      <a class="button button-outline" href="mailto:hello@tayno-labs.com">hello@tayno-labs.com</a>
-    </section>
-  </main>
+			<section id="contact" class="wrap narrow">
+				<h2>Contact</h2>
+				<p>Questions, feedback or support? We'd love to hear from you.</p>
+				<a class="button button-outline" href="mailto:hello@tayno-labs.com"
+					>hello@tayno-labs.com</a
+				>
+			</section>
+		</main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; <span id="year">2026</span> Tayno Labs. All rights reserved.</p>
-    </div>
-  </footer>
+		<footer class="site-footer">
+			<div class="wrap">
+      <a class="brand footer-logo" href="./"><img class="brand-icon" src="images/tayno-labs-icon.png" alt="" width="36" height="36" loading="lazy" /><span>Tayno Labs</span></a>
+				<p>
+					&copy; <span id="year">2026</span> Tayno Labs. All rights reserved.
+				</p>
+			</div>
+		</footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
+		<script>
+			document.getElementById("year").textContent = new Date().getFullYear();
+		</script>
+	</body>
 </html>
