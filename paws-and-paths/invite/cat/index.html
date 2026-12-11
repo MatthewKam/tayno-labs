@@ -65,19 +65,24 @@
     // "Snug Tail 23 invited you to Team Cat!" when the link names the sender (a league name).
     const raw = (new URLSearchParams(location.search).get('from') || '').trim();
     const from = /^[A-Za-z0-9 ]{3,20}$/.test(raw) ? raw : '';
+    // The sender's invite code (refer a friend: a welcome spare for you, a thank-you for them).
+    const rawRef = (new URLSearchParams(location.search).get('ref') || '').trim();
+    const ref = /^[a-hj-km-np-z2-9]{8}$/.test(rawRef) ? rawRef : '';
+    if (ref) document.getElementById('open').href += '&ref=' + ref;
     if (from) {
       document.getElementById('title').textContent = from + ' invited you to Team Cat!';
       document.getElementById('open').href += '&from=' + encodeURIComponent(from);
     }
     // Google Play hands this to the app on its first launch (the install referrer).
-    const referrer = 'team=' + team + (from ? '&from=' + from : '');
+    const referrer = 'team=' + team + (from ? '&from=' + from : '') + (ref ? '&ref=' + ref : '');
     document.getElementById('play').href += '&referrer=' + encodeURIComponent(referrer);
     // The App Store can't carry it: copy the invite link for the app's Paste button.
     const appStore = document.getElementById('appstore');
     appStore.addEventListener('click', (e) => {
       e.preventDefault();
       const go = () => (location.href = appStore.href);
-      const link = location.origin + location.pathname + (from ? '?from=' + encodeURIComponent(from) : '');
+      const q = [from ? 'from=' + encodeURIComponent(from) : '', ref ? 'ref=' + ref : ''].filter(Boolean).join('&');
+      const link = location.origin + location.pathname + (q ? '?' + q : '');
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(go, go);
       else go();
     });
