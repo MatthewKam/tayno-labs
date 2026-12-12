@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found · Tayno Labs</title>
+  <!-- GitHub Pages serves this for any address that doesn't exist.
+       It can appear at any depth, so every link here starts with "/". -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1f8a8f" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/images/tayno-labs-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .lost { text-align: center; padding: 96px 24px 72px; }
+    .lost .big {
+      font-family: var(--display); font-weight: 900; letter-spacing: -0.04em;
+      font-size: clamp(6rem, 22vw, 11rem); line-height: .9; margin: 0;
+    }
+    .lost .big span { display: inline-block; }
+    .lost .big span:nth-child(2) { color: var(--tangerine); transform: rotate(-8deg); }
+    .lost h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 18px 0 10px; letter-spacing: -0.02em; font-weight: 900; }
+    .lost .lede { margin: 0 auto 32px; }
+    .lost .hero-actions { justify-content: center; }
+    .lost .status { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/images/tayno-labs-icon.png" alt="" width="36" height="36" />
+        <span>Tayno Labs</span>
+      </a>
+      <nav>
+        <a href="/#apps">Apps</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="lost wrap narrow">
+      <span class="status" style="--accent: var(--sun);">Error 404</span>
+      <p class="big" aria-hidden="true"><span>4</span><span>🐾</span><span>4</span></p>
+      <h1>Looks like you've lost the trail.</h1>
+      <p class="lede">The page you're after isn't here. It may have moved, or the link may be missing a bit.</p>
+      <div class="hero-actions">
+        <a class="button" href="/">Take me home</a>
+        <a class="button button-outline" href="/paws-and-paths/">Paws &amp; Paths</a>
+        <a class="button button-outline" href="/sprig/">Sprig</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand footer-logo" href="/"><img class="brand-icon" src="/images/tayno-labs-icon.png" alt="" width="36" height="36" /><span>Tayno Labs</span></a>
+      <p>&copy; <span id="year">2026</span> Tayno Labs. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
