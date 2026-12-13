@@ -46,9 +46,9 @@
       <h1 id="title">You're invited to Team Cat!</h1>
       <p class="lede">Paws &amp; Paths is a cozy trail puzzle. Draw one trail through every tile, passing the numbered stops in order. Three fish a level, new puzzles every day.</p>
       <div class="store-links">
-        <!-- Shown only on iPhone/iPad: the pawsandpaths:// link does nothing on a computer or without the app. -->
-        <a id="open" hidden class="button" href="pawsandpaths://invite?team=cat">Open in Paws &amp; Paths</a>
-        <a id="appstore" class="button button-outline" href="https://apps.apple.com/app/id6842297645">Get it on the App Store</a>
+        <!-- One button for everyone: the App Store shows "Open" if the app is already installed.
+             (People who have the app usually skip this page: tapping the link opens the app directly.) -->
+        <a id="appstore" class="button" href="https://apps.apple.com/app/id6842297645">Get it on the App Store</a>
         <!-- Remove this when the Google Play button below is shown. -->
         <span class="button button-disabled">Android · coming soon</span>
         <!-- Hidden until the Play Store listing is live: remove "hidden" to show it. -->
@@ -76,19 +76,15 @@
     // The sender's invite code (refer a friend: a welcome spare for you, a thank-you for them).
     const rawRef = (new URLSearchParams(location.search).get('ref') || '').trim();
     const ref = /^[a-hj-km-np-z2-9]{8}$/.test(rawRef) ? rawRef : '';
-    if (ref) document.getElementById('open').href += '&ref=' + ref;
     if (from) {
       document.getElementById('title').textContent = from + ' invited you to Team Cat!';
-      document.getElementById('open').href += '&from=' + encodeURIComponent(from);
     }
     // Google Play hands this to the app on its first launch (the install referrer).
     const referrer = 'team=' + team + (from ? '&from=' + from : '') + (ref ? '&ref=' + ref : '');
     document.getElementById('play').href += '&referrer=' + encodeURIComponent(referrer);
-    // Only iPhone/iPad can open the app; elsewhere the App Store button leads.
+    // On a computer, point people to their phone.
     const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (isIOS) document.getElementById('open').hidden = false;
-    else {
-      document.getElementById('appstore').classList.remove('button-outline');
+    if (!isIOS) {
       document.getElementById('hint').textContent = 'Paws & Paths is on iPhone and iPad. Open this link on your phone to join Team Cat, or grab it from the App Store first.';
     }
     // The App Store can't carry it: copy the invite link for the app's Paste button.

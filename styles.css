@@ -369,3 +369,9 @@ img { max-width: 100%; }
 
 /* Anything marked hidden stays hidden, even buttons */
 [hidden] { display: none !important; }
+
+/* About + Contact side by side, lined up with the app cards */
+.duo { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 56px; align-items: start; }
+.duo h2 { margin-bottom: 16px; }
+.duo p { max-width: 560px; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
