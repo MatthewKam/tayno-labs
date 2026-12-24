@@ -35,10 +35,18 @@
       html,
       body {
         height: 100%;
+        /* No pull-to-refresh or rubber-band bounce on phone browsers: a trail drag that slips
+           off the board mustn't reload the page or tug it about. */
+        overscroll-behavior: none;
       }
       body {
         overflow: hidden;
         background-color: #1d1713;
+        /* No grey flash on every tap (phone browsers). */
+        -webkit-tap-highlight-color: transparent;
+        /* Two quick taps (Undo, Undo) mustn't zoom the page; scrolling and pinch still work.
+           The board itself takes every touch (touch-action: none, from gesture-handler). */
+        touch-action: manipulation;
       }
       #root {
         display: flex;
@@ -51,6 +59,6 @@
   <body>
     <noscript>Paws &amp; Paths needs JavaScript to run.</noscript>
     <div id="root"></div>
-  <script src="/paws-and-paths/play/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/paws-and-paths/play/_expo/static/js/web/__common-bf7572ba9886a93e30a90b788b0c300d.js" defer></script><script src="/paws-and-paths/play/_expo/static/js/web/entry-e74160e0969472e1361067fffb7b6082.js" defer></script>
+  <script src="/paws-and-paths/play/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/paws-and-paths/play/_expo/static/js/web/__common-9497ab3fecaaee5326e6a7fc431432c0.js" defer></script><script src="/paws-and-paths/play/_expo/static/js/web/entry-4883bf4b7a523c8d2031b4842da70e2e.js" defer></script>
 </body>
 </html>
