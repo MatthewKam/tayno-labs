@@ -49,6 +49,8 @@
         <!-- One button for everyone: the App Store shows "Open" if the app is already installed.
              (People who have the app usually skip this page: tapping the link opens the app directly.) -->
         <a id="appstore" class="button" href="https://apps.apple.com/app/id6842297645">Get it on the App Store</a>
+        <!-- The web version, with the invite: the team, who sent it and their code (set below). -->
+        <a id="web" class="button button-outline" href="../../play/invite?team=cat">Play in your browser</a>
         <!-- Remove this when the Google Play button below is shown. -->
         <span class="button button-disabled">Android · coming soon</span>
         <!-- Hidden until the Play Store listing is live: remove "hidden" to show it. -->
@@ -82,10 +84,13 @@
     // Google Play hands this to the app on its first launch (the install referrer).
     const referrer = 'team=' + team + (from ? '&from=' + from : '') + (ref ? '&ref=' + ref : '');
     document.getElementById('play').href += '&referrer=' + encodeURIComponent(referrer);
+    // The browser version takes the invite the way the app does (its /invite screen).
+    document.getElementById('web').href +=
+      (from ? '&from=' + encodeURIComponent(from) : '') + (ref ? '&ref=' + ref : '');
     // On a computer, point people to their phone.
     const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (!isIOS) {
-      document.getElementById('hint').textContent = 'Paws & Paths is on iPhone and iPad. Open this link on your phone to join Team Cat, or grab it from the App Store first.';
+      document.getElementById('hint').textContent = 'Play right here in your browser to join Team Cat, or open this link on your iPhone or iPad to get the app.';
     }
     // The App Store can't carry it: copy the invite link for the app's Paste button.
     const appStore = document.getElementById('appstore');
